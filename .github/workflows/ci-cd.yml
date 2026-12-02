@@ -82,7 +82,7 @@ jobs:
           severity: 'CRITICAL,HIGH'
 
       - name: Upload Trivy results to GitHub Security
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         # Advisory only. This fails with "Code scanning is not enabled for this
         # repository" until code scanning is turned on in Settings → Security.
@@ -150,7 +150,7 @@ jobs:
           severity: 'CRITICAL,HIGH'
 
       - name: Upload image scan results
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         continue-on-error: true  # Advisory only — see note in security-scan
         with:
